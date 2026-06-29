@@ -1,0 +1,55 @@
+# Docker Commands Used
+
+## Install Docker
+
+sudo dnf update -y
+
+sudo dnf install docker -y
+
+sudo systemctl start docker
+
+sudo systemctl enable docker
+
+sudo usermod -aG docker ec2-user
+
+## Verify Docker
+
+docker --version
+
+docker ps
+
+## Pull Nginx Image
+
+docker pull nginx
+
+## Run Nginx Container
+
+docker run -d --name nginx-app -p 80:80 nginx
+
+## List Running Containers
+
+docker ps
+
+## List All Containers
+
+docker ps -a
+
+## Stop Container
+
+docker stop nginx-app
+
+## Start Container
+
+docker start nginx-app
+
+## Remove Container
+
+docker rm nginx-app
+
+## Remove Image
+
+docker rmi nginx
+
+## Test Nginx
+
+curl http://localhost

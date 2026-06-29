@@ -1,0 +1,25 @@
+# SSH Commands Used
+
+## Connect to Bastion Host
+
+ssh -i aws.key-mumbai.pem ec2-user@<Bastion-Public-IP>
+
+## Copy Key to Bastion Host
+
+scp -i aws.key-mumbai.pem aws.key-mumbai.pem ec2-user@<Bastion-Public-IP>:~
+
+## Set Permission
+
+chmod 400 aws.key-mumbai.pem
+
+## Connect to Private App Server
+
+ssh -i aws.key-mumbai.pem ec2-user@<Private-IP>
+
+## Check Connection
+
+hostname
+
+ip addr
+
+ping google.com

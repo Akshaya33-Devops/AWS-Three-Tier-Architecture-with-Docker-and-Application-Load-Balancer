@@ -1,0 +1,27 @@
+                Internet
+                    │
+                    ▼
+        Application Load Balancer
+                    │
+                    ▼
+             Target Group
+                    │
+                    ▼
+      Private EC2 (Docker + Nginx)
+                    ▲
+                    │
+           SSH from Bastion Host
+                    ▲
+                    │
+              Public EC2
+                    │
+                    ▼
+            Internet Gateway
+
+Private EC2
+     │
+     ▼
+NAT Gateway
+     │
+     ▼
+Internet

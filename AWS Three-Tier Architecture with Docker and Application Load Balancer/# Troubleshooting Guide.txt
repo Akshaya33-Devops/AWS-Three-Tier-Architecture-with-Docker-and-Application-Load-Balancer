@@ -1,0 +1,85 @@
+# Troubleshooting Guide
+
+## Issue 1
+
+Private EC2 could not access the internet.
+
+Cause:
+No NAT Gateway route configured.
+
+Solution:
+Created a NAT Gateway and updated the private route table.
+
+---
+
+## Issue 2
+
+Docker command not found.
+
+Cause:
+Docker was not installed.
+
+Solution:
+Installed Docker using DNF and started the Docker service.
+
+---
+
+## Issue 3
+
+Permission denied while using Docker.
+
+Cause:
+User was not added to the Docker group.
+
+Solution:
+Added ec2-user to the Docker group and logged in again.
+
+---
+
+## Issue 4
+
+Application Load Balancer creation failed.
+
+Cause:
+Target Group and Load Balancer were created in different VPCs.
+
+Solution:
+Created the Load Balancer in the correct VPC.
+
+---
+
+## Issue 5
+
+Target Group Health Check failed.
+
+Cause:
+Security Group or application was not responding on port 80.
+
+Solution:
+Allowed HTTP traffic and verified Nginx was running.
+
+---
+
+## Issue 6
+
+Nginx page was not accessible.
+
+Cause:
+Container was not running or port mapping was incorrect.
+
+Solution:
+Started the Docker container with:
+
+docker run -d -p 80:80 nginx
+
+Verified using:
+
+docker ps
+
+curl http://localhost
+
+---
+
+## Final Result
+
+Successfully deployed an Nginx application on a private EC2 instance using Docker. The application is accessible through an AWS Application Load Balancer while the EC2 instance remains secured inside a private subnet.
